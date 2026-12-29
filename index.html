@@ -6,177 +6,287 @@
   <title>Esencia | Perfumes de Calidad</title>
   <meta name="description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes con diseño elegante y atención personalizada por WhatsApp.">
   <meta name="theme-color" content="#c9a86c">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta name="author" content="Esencia">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Esencia">
   <meta property="og:title" content="Esencia | Perfumes de Calidad">
   <meta property="og:description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes elegantes. Consulta disponibilidad y compra fácil por WhatsApp.">
   <meta property="og:url" content="https://esencia.up.railway.app/">
-  <meta property="og:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&h=630&fit=crop&q=85">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Esencia | Perfumes de Calidad">
   <meta name="twitter:description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes elegantes.">
-  <meta name="twitter:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&h=630&fit=crop&q=85">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f7f3eb'/><text x='50' y='68' font-family='Georgia, serif' font-size='58' font-weight='600' fill='%23c9a86c' text-anchor='middle'>E</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/nav.css">
   <style>
     :root {
       --bg: #f7f3eb; --bg-card: #ffffff; --text: #1a1a1a; --text-muted: #7a736c;
-      --gold: #c9a86c; --gold-soft: #e8dcc8; --border: #e8e2d9;
+      --gold: #c9a86c; --gold-soft: #e8dcc8; --border: #ebe4d9; --whatsapp: #25D366; --danger: #b85c5c;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
-    a { color: inherit; text-decoration: none; }
-    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
-    .header-top { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--gold); letter-spacing: 0.02em; }
-    .icon-btn { background: none; border: none; cursor: pointer; padding: 0.4rem; color: var(--text-muted); }
-    .search-bar { display: none; max-width: 1100px; margin: 0 auto; padding: 0 1.15rem 0.9rem; }
-    .search-bar.open { display: block; }
-    .search-bar input { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: #faf9f7; font-size: 0.95rem; }
-    .filters { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.85rem 1.15rem; max-width: 1100px; margin: 0 auto; }
-    .filter-btn { flex-shrink: 0; padding: 0.4rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); }
-    .filter-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
-    .container { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.15rem 4rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; } }
-    .card { background: var(--bg-card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow 0.2s; position: relative; }
-    .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-    .card img { width: 100%; aspect-ratio: 5/6; object-fit: cover; display: block; background: #eee; }
-    .card-body { padding: 0.85rem 0.9rem 1rem; }
-    .card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .card-body .price { color: var(--gold); font-weight: 600; font-size: 0.95rem; }
-    .card-body .cat { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
-    .badge { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--gold); color: #fff; font-size: 0.68rem; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 500; }
-    .badge.sold { background: #c0392b; }
-    .wa-btn { display: block; margin-top: 0.7rem; text-align: center; padding: 0.55rem; background: #25D366; color: #fff; border-radius: 10px; font-size: 0.82rem; font-weight: 500; border: none; width: 100%; cursor: pointer; }
-    .empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
-    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2.8rem 1.5rem 5rem; }
+    .hero { text-align: center; margin-bottom: 2.2rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.45rem); font-weight: 500; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; align-items: center; justify-content: center; }
+    .search-box { position: relative; width: 100%; max-width: 280px; }
+    .search-box input { width: 100%; padding: 0.6rem 1rem 0.6rem 2.3rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 0.88rem; }
+    .search-box input:focus { outline: none; border-color: var(--gold-soft); }
+    .search-box svg { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #b0a99f; }
+    .cat-btn { padding: 0.45rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 0.82rem; cursor: pointer; color: var(--text-muted); transition: all 0.2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.4rem; }
+    .product-card { transition: transform 0.3s ease; }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-image { aspect-ratio: 1 / 1.05; background: #f0ebe3; border-radius: 10px; overflow: hidden; position: relative; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .product-card:hover .product-image img { transform: scale(1.03); }
+    .badge-featured { position: absolute; top: 10px; right: 10px; background: var(--gold); color: white; font-size: 0.68rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 999px; }
+    .badge-soldout { position: absolute; top: 10px; left: 10px; background: var(--danger); color: white; font-size: 0.68rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 999px; }
+    .stock-note { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .product-info { padding: 0.95rem 0.2rem 0.4rem; text-align: center; }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 500; margin-bottom: 0.15rem; }
+    .product-price { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .product-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; margin: 0 0.15rem 0.7rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; background: var(--gold-soft); color: var(--text); border: none; padding: 0.5rem 1.05rem; border-radius: 999px; font-size: 0.78rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.25s, color 0.25s; }
+    .btn-whatsapp:hover { background: var(--whatsapp); color: white; }
+    .btn-whatsapp.disabled { opacity: 0.45; pointer-events: none; background: #e5e0d8; }
+    .btn-whatsapp svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .empty-state, .loading-state { text-align: center; padding: 4rem 1rem; color: var(--text-muted); grid-column: 1 / -1; }
+
+    .yt-skeleton {
+      grid-column: 1 / -1;
+      background: transparent;
+      width: calc(100% + 3rem);
+      margin-left: -1.5rem;
+      overflow: hidden;
+    }
+    .yt-thumb, .yt-avatar, .yt-line {
+      background-color: #e4d9c8;
+      background-image: linear-gradient(90deg, #e4d9c8 0%, #e4d9c8 42%, #f7f1e6 50%, #e4d9c8 58%, #e4d9c8 100%);
+      background-size: 220% 100%;
+      animation: yt-shimmer 1.25s linear infinite;
+    }
+    .yt-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+    .yt-thumb.player {
+      background-color: #ddd1be;
+      background-image: linear-gradient(90deg, #ddd1be 0%, #ddd1be 42%, #f4ecdf 50%, #ddd1be 58%, #ddd1be 100%);
+    }
+    .yt-meta {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 234.7;
+      background: transparent;
+    }
+    .yt-avatar {
+      position: absolute;
+      left: 2.8%;
+      top: 12.5%;
+      width: 9.27%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+    .yt-line {
+      position: absolute;
+      left: 15.93%;
+      height: 14.8%;
+      border-radius: 4px;
+    }
+    .yt-line.a { top: 12.5%; right: 2%; }
+    .yt-line.b { top: 36.3%; right: 2%; }
+    .yt-line.c { top: 61.4%; width: 27.9%; }
+    @keyframes yt-shimmer {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
+    }
+    @media (max-width: 640px) {
+      .yt-skeleton { width: calc(100% + 2rem); margin-left: -1rem; }
+    }
+    @media (min-width: 800px) {
+      .yt-skeleton { width: min(440px, 100%); margin-left: auto; margin-right: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .yt-thumb, .yt-avatar, .yt-line { animation: none; }
+    }
+
+    footer { text-align: center; padding: 2rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); background: #fff; }
+    @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; } }
+    @media (max-width: 640px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.3rem 0.85rem; }
+      .product-name { font-size: 1rem; }
+      .hero h1 { font-size: 1.55rem; }
+      main { padding: 2rem 1rem 4rem; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-top">
       <div class="header-left"></div>
-      <a href="/" class="logo" style="display:inline-flex;align-items:center;gap:.45rem;text-decoration:none"><img src="/assets/logo-e.png" alt="" width="28" height="28" style="border-radius:6px;display:block"><span>Esencia</span></a>
+      <a href="/" class="logo">Esencia</a>
       <div class="header-right">
         <button class="icon-btn" id="searchToggle" type="button" aria-label="Buscar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
         </button>
       </div>
     </div>
-    <div class="search-bar" id="searchBar">
-      <input type="search" id="searchInput" placeholder="Buscar perfume..." autocomplete="off">
-    </div>
-    <div class="filters" id="filters"></div>
+    <nav id="siteNav" aria-label="Principal">
+      <a href="/" data-nav="inicio">Inicio</a>
+      <a href="/#productos" data-nav="perfumes">Perfumes</a>
+      <a href="/sobre-nosotros" data-nav="nosotros">Sobre Nosotros</a>
+      <a href="/contacto" data-nav="contacto">Contacto</a>
+    </nav>
   </header>
-  <main class="container">
-    <div class="grid" id="productGrid"></div>
-    <div class="empty" id="emptyState" style="display:none">No hay productos en esta categoría.</div>
+  <main>
+    <section class="hero"><h1>Encuentra tu próxima esencia favorita</h1></section>
+    <div class="filters" id="filtersBar">
+      <div class="search-box" id="searchBox" style="display:none">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+        <input type="search" id="searchInput" placeholder="Buscar perfume..." autocomplete="off">
+      </div>
+      <div id="categoryButtons"></div>
+    </div>
+    <section id="productos" class="products-grid">
+      <div class="yt-skeleton" role="status" aria-label="Cargando productos">
+        <div class="yt-thumb player"></div>
+        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
+        <div class="yt-thumb"></div>
+        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
+        <div class="yt-thumb"></div>
+      </div>
+    </section>
   </main>
-  <footer>Esencia &copy; <span id="year"></span></footer>
-  <script src="/assets/nav.js"></script>
+  <footer><p>© 2026 Esencia</p></footer>
+  <script src="/assets/nav.js" defer></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const grid = document.getElementById('productGrid');
-    const empty = document.getElementById('emptyState');
-    const filtersEl = document.getElementById('filters');
-    let allProducts = [];
-    let category = 'Todos';
-    let search = '';
-    let waNumber = '';
-    let waMessage = 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?';
+    let currentCategory = 'Todos';
+    let searchTerm = '';
+    let whatsappNumber = '5350000000';
+    let waMessageTemplate = 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?';
 
-    document.getElementById('searchToggle').addEventListener('click', () => {
-      document.getElementById('searchBar').classList.toggle('open');
-    });
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      search = e.target.value.trim().toLowerCase();
-      render();
-    });
+    function esc(value) {
+      return String(value ?? '').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"').replace(/'/g,'&#39;');
+    }
+    function formatPrice(price) { return '$' + Number(price).toFixed(2); }
 
-    async function loadConfig() {
-      try {
-        const res = await fetch('/api/config');
-        if (res.ok) {
-          const data = await res.json();
-          waNumber = data.whatsapp || '';
-          if (data.wa_message) waMessage = data.wa_message;
-        }
-      } catch (e) {}
+    function createWhatsAppLink(productName, phone) {
+      const clean = String(phone).replace(/\D/g, '');
+      const msg = (waMessageTemplate || 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?').replace(/\{nombre\}/g, productName);
+      return 'https://wa.me/' + clean + '?text=' + encodeURIComponent(msg);
     }
 
-    async function loadProducts() {
-      try {
-        const res = await fetch('/api/products');
-        if (!res.ok) throw new Error();
-        allProducts = await res.json();
-        renderFilters();
-        render();
-      } catch (e) {
-        grid.innerHTML = '<p class="empty">Error al cargar productos.</p>';
-      }
+    function isUnavailable(p) {
+      if (p.sold_out) return true;
+      if (p.stock !== null && p.stock !== undefined && Number(p.stock) <= 0) return true;
+      return false;
     }
 
-    function renderFilters() {
-      const cats = ['Todos', 'Unisex', 'Mujer', 'Hombre', 'Ofertas'];
-      filtersEl.innerHTML = cats.map(c =>
-        `<button class="filter-btn ${c === category ? 'active' : ''}" data-cat="${c}">${c}</button>`
+    async function trackWhatsApp(id) {
+      try { await fetch('/api/products/' + id + '/whatsapp-click', { method: 'POST' }); } catch (e) {}
+    }
+
+    function renderCategories(categories) {
+      const box = document.getElementById('categoryButtons');
+      box.innerHTML = categories.map(c =>
+        `<button class="cat-btn ${c === currentCategory ? 'active' : ''}" data-cat="${c}">${c}</button>`
       ).join('');
-      filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
+      box.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          category = btn.dataset.cat;
-          filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          currentCategory = btn.dataset.cat;
+          box.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          render();
+          loadProducts();
         });
       });
     }
 
-    function render() {
-      let list = allProducts.slice();
-      if (category && category !== 'Todos') {
-        list = list.filter(p => (p.category || 'Unisex') === category);
-      }
-      if (search) {
-        list = list.filter(p => (p.name || '').toLowerCase().includes(search));
-      }
-      list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.sort_order || 0) - (b.sort_order || 0));
-      if (!list.length) {
-        grid.innerHTML = '';
-        empty.style.display = 'block';
-        return;
-      }
-      empty.style.display = 'none';
-      grid.innerHTML = list.map(p => {
-        const sold = p.sold_out;
-        const feat = p.featured;
-        const stock = p.stock;
-        let badges = '';
-        if (sold) badges += '<span class="badge sold">Agotado</span>';
-        else if (feat) badges += '<span class="badge">★ Destacado</span>';
-        const msg = encodeURIComponent((waMessage || '').replace(/\{nombre\}/g, p.name || ''));
-        const waUrl = waNumber ? `https://wa.me/${waNumber}?text=${msg}` : '#';
-        return `<article class="card">
-          ${badges}
-          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x480?text=Esencia'">
-          <div class="card-body">
-            <h3>${p.name}</h3>
-            <div class="price">$${Number(p.price).toFixed(2)}</div>
-            <div class="cat">${p.category || 'Unisex'}${stock != null ? ' · Stock: ' + stock : ''}</div>
-            ${sold ? '<button class="wa-btn" style="background:#aaa;cursor:not-allowed" disabled>Agotado</button>'
-              : `<a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="fetch('/api/products/${p.id}/whatsapp-click',{method:'POST'}).catch(()=>{})">Consultar por WhatsApp</a>`}
-          </div>
-        </article>`;
-      }).join('');
+    function youtubeSkeleton() {
+      return `<div class="yt-skeleton" role="status" aria-label="Cargando productos">
+        <div class="yt-thumb player"></div>
+        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
+        <div class="yt-thumb"></div>
+        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
+        <div class="yt-thumb"></div>
+      </div>`;
     }
 
-    loadConfig().then(loadProducts);
+    async function loadProducts() {
+      const container = document.getElementById('productos');
+      container.innerHTML = youtubeSkeleton();
+      const params = new URLSearchParams();
+      if (currentCategory && currentCategory !== 'Todos') params.set('category', currentCategory);
+      if (searchTerm) params.set('search', searchTerm);
+      try {
+        const res = await fetch('/api/products?' + params.toString());
+        if (!res.ok) throw new Error();
+        const products = await res.json();
+        if (!products.length) {
+          container.innerHTML = '<div class="empty-state"><p>No se encontraron productos.</p></div>';
+          return;
+        }
+        container.innerHTML = products.map(p => `
+          <article class="product-card">
+            <div class="product-image">
+              ${isUnavailable(p) ? '<span class="badge-soldout">Agotado</span>' : ''}
+              ${p.featured ? '<span class="badge-featured">Destacado</span>' : ''}
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"
+                   onerror="this.src='https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&h=600&fit=crop&q=80'">
+            </div>
+            <div class="product-info">
+              <h2 class="product-name">${esc(p.name)}</h2>
+              <p class="product-price">${formatPrice(p.price)}</p>
+              ${p.description ? `<p class="product-desc">${esc(p.description)}</p>` : ''}
+              ${p.stock != null && p.stock > 0 && p.stock <= 3 && !isUnavailable(p) ? `<p class="stock-note">Quedan ${p.stock}</p>` : ''}
+              ${isUnavailable(p)
+                ? '<span class="btn-whatsapp disabled">Agotado</span>'
+                : `<a class="btn-whatsapp" href="${createWhatsAppLink(p.name, whatsappNumber)}" target="_blank" rel="noopener" onclick="trackWhatsApp(${p.id})">Consultar por WhatsApp</a>`
+              }
+            </div>
+          </article>
+        `).join('');
+      } catch (e) {
+        container.innerHTML = '<div class="empty-state"><p>Error al cargar productos.</p></div>';
+      }
+    }
+
+    async function init() {
+      try {
+        const [catRes, configRes] = await Promise.all([fetch('/api/categories'), fetch('/api/config')]);
+        const cats = await catRes.json();
+        const config = await configRes.json();
+        whatsappNumber = config.whatsapp || '5350000000';
+        waMessageTemplate = config.wa_message || 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?';
+        renderCategories(cats.categories || ['Todos', 'Mujer', 'Hombre', 'Unisex', 'Ofertas']);
+      } catch (e) {
+        renderCategories(['Todos', 'Mujer', 'Hombre', 'Unisex', 'Ofertas']);
+      }
+      loadProducts();
+    }
+
+    document.getElementById('searchToggle').addEventListener('click', () => {
+      const box = document.getElementById('searchBox');
+      const visible = box.style.display !== 'none';
+      box.style.display = visible ? 'none' : 'block';
+      if (!visible) document.getElementById('searchInput').focus();
+    });
+
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => { searchTerm = e.target.value.trim(); loadProducts(); }, 300);
+    });
+
+    document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
