@@ -29,7 +29,7 @@ TARGET_HEIGHT = 600
 JPEG_QUALITY = 82
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 
-app = FastAPI(title="Esencia API", version="2.0")
+app = FastAPI(title="Esencia API", version="2.1")
 
 app.add_middleware(
     CORSMiddleware,
@@ -48,6 +48,8 @@ class ProductIn(BaseModel):
     category: str = "Unisex"
     active: bool = True
     sold_out: bool = False
+    featured: bool = False
+    stock: Optional[int] = None
 
 
 class ProductOut(BaseModel):
@@ -62,16 +64,23 @@ class ProductOut(BaseModel):
     views: int = 0
     whatsapp_clicks: int = 0
     sort_order: int = 0
+    featured: bool = False
+    stock: Optional[int] = None
 
 
 class ConfigOut(BaseModel):
     whatsapp: str
     about_title: str = "Sobre Nosotros"
     about_text: str = ""
+    wa_message: str = 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?'
 
 
 class WhatsAppConfig(BaseModel):
     whatsapp: str = Field(..., min_length=8, max_length=20)
+
+
+class WaMessageConfig(BaseModel):
+    wa_message: str = Field(..., min_length=5, max_length=500)
 
 
 class AboutConfig(BaseModel):
@@ -115,6 +124,7 @@ def get_db():
 
 
 def to_product_out(r) -> ProductOut:
+    stock = r.get("stock")
     return ProductOut(
         id=r["id"],
         name=r["name"],
@@ -127,6 +137,8 @@ def to_product_out(r) -> ProductOut:
         views=r.get("views") or 0,
         whatsapp_clicks=r.get("whatsapp_clicks") or 0,
         sort_order=r.get("sort_order") or 0,
+        featured=bool(r.get("featured", 0)),
+        stock=int(stock) if stock is not None else None,
     )
 
 
@@ -210,6 +222,9 @@ def api_get_config(conn=Depends(get_db)):
         whatsapp=_db.get_config(conn, "whatsapp", "5350000000"),
         about_title=_db.get_config(conn, "about_title", "Sobre Nosotros"),
         about_text=_db.get_config(conn, "about_text", ""),
+        wa_message=_db.get_config(
+            conn, "wa_message", 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?'
+        ),
     )
 
 
@@ -259,6 +274,7 @@ def admin_create_product(body: ProductIn, _: bool = Depends(require_admin), conn
     pid = _db.create_product(
         conn, body.name, body.price, body.image,
         body.description, body.category, body.sold_out,
+        body.featured, body.stock,
     )
     return to_product_out(_db.get_product(conn, pid))
 
@@ -270,6 +286,7 @@ def admin_update_product(
     ok = _db.update_product(
         conn, product_id, body.name, body.price, body.image,
         body.description, body.category, body.active, body.sold_out,
+        body.featured, body.stock,
     )
     if not ok:
         raise HTTPException(404, "Producto no encontrado")
@@ -298,6 +315,9 @@ def admin_get_config(_: bool = Depends(require_admin), conn=Depends(get_db)):
         whatsapp=_db.get_config(conn, "whatsapp", "5350000000"),
         about_title=_db.get_config(conn, "about_title", "Sobre Nosotros"),
         about_text=_db.get_config(conn, "about_text", ""),
+        wa_message=_db.get_config(
+            conn, "wa_message", 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?'
+        ),
     )
 
 
@@ -308,6 +328,15 @@ def admin_update_whatsapp(body: WhatsAppConfig, _: bool = Depends(require_admin)
         raise HTTPException(400, "Número de WhatsApp inválido")
     _db.set_config(conn, "whatsapp", clean)
     return {"whatsapp": clean}
+
+
+@app.put("/api/admin/config/wa-message")
+def admin_update_wa_message(body: WaMessageConfig, _: bool = Depends(require_admin), conn=Depends(get_db)):
+    msg = body.wa_message.strip()
+    if "{nombre}" not in msg:
+        raise HTTPException(400, 'El mensaje debe incluir {nombre} donde va el nombre del perfume')
+    _db.set_config(conn, "wa_message", msg)
+    return {"wa_message": msg}
 
 
 @app.put("/api/admin/config/about")
