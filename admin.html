@@ -160,7 +160,8 @@ label{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.3rem}
 <button class="btn" id="saveWhatsappBtn">Guardar número</button>
 </div>
 <div class="section"><h2>Mensaje de WhatsApp</h2>
-<p class="hint">Usa <strong>{nombre}</strong> donde va el nombre del perfume.</p>
+<p class="hint">Obligatorio: incluye <strong>{nombre}</strong> en el texto. Al pulsar el botón de WhatsApp en la tienda, se sustituye automáticamente por el nombre del perfume que el cliente eligió.</p>
+<p class="hint" style="margin-top:-.4rem">Ejemplo: Hola, me interesa el perfume "{nombre}". ¿Está disponible?</p>
 <label>Texto del mensaje</label>
 <textarea id="waMessageInput" rows="3" placeholder='Hola, me interesa el perfume "{nombre}". ¿Está disponible?'></textarea>
 <button class="btn" id="saveWaMessageBtn">Guardar mensaje</button>
@@ -241,7 +242,7 @@ async function loadAbout(){try{const res=await fetch('/api/admin/config',{header
 document.getElementById('saveAboutBtn').addEventListener('click',async()=>{const about_title=document.getElementById('aboutTitle').value.trim();const about_text=document.getElementById('aboutText').value.trim();if(!about_title||!about_text){showToast('Completa título y texto');return}try{const res=await fetch('/api/admin/config/about',{method:'PUT',headers:headers(),body:JSON.stringify({about_title,about_text})});if(!res.ok)throw new Error();showToast('Guardado')}catch(e){showToast('Error')}});
 async function loadWhatsapp(){try{const res=await fetch('/api/admin/config',{headers:headers()});if(!res.ok)throw new Error();const data=await res.json();document.getElementById('whatsappInput').value=data.whatsapp||'';document.getElementById('waMessageInput').value=data.wa_message||'Hola, me interesa el perfume "{nombre}". ¿Está disponible?'}catch(e){}}
 document.getElementById('saveWhatsappBtn').addEventListener('click',async()=>{const number=document.getElementById('whatsappInput').value.trim();if(!number){showToast('Escribe un número');return}try{const res=await fetch('/api/admin/config/whatsapp',{method:'PUT',headers:headers(),body:JSON.stringify({whatsapp:number})});if(!res.ok)throw new Error();const data=await res.json();document.getElementById('whatsappInput').value=data.whatsapp;showToast('Número guardado')}catch(e){showToast('Error')}});
-document.getElementById('saveWaMessageBtn').addEventListener('click',async()=>{const wa_message=document.getElementById('waMessageInput').value.trim();if(!wa_message||!wa_message.includes('{nombre}')){showToast('Debe incluir {nombre}');return}try{const res=await fetch('/api/admin/config/wa-message',{method:'PUT',headers:headers(),body:JSON.stringify({wa_message})});if(!res.ok)throw new Error();showToast('Mensaje guardado')}catch(e){showToast('Error')}});
+document.getElementById('saveWaMessageBtn').addEventListener('click',async()=>{const wa_message=document.getElementById('waMessageInput').value.trim();if(!wa_message){showToast('Escribe el mensaje');return}if(!wa_message.includes('{nombre}')){showToast('Debes incluir {nombre} para que salga el producto elegido');return}try{const res=await fetch('/api/admin/config/wa-message',{method:'PUT',headers:headers(),body:JSON.stringify({wa_message})});if(!res.ok)throw new Error();showToast('Mensaje guardado')}catch(e){showToast('Error')}});
 const adminSearchEl=document.getElementById('adminSearch');if(adminSearchEl){let searchTimer;adminSearchEl.addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{adminSearchTerm=e.target.value.trim();renderProductList()},200)})}
 if(adminKey)showAdmin();
 </script>
