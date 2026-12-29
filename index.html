@@ -61,62 +61,40 @@
     .btn-whatsapp svg { width: 13px; height: 13px; flex-shrink: 0; }
     .empty-state, .loading-state { text-align: center; padding: 4rem 1rem; color: var(--text-muted); grid-column: 1 / -1; }
 
-    .yt-skeleton {
-      grid-column: 1 / -1;
-      background: transparent;
-      width: calc(100% + 3rem);
-      margin-left: -1.5rem;
-      overflow: hidden;
-    }
-    .yt-thumb, .yt-avatar, .yt-line {
+    .sk-grid { display: contents; }
+    .sk-img, .sk-line {
       background-color: #e4d9c8;
       background-image: linear-gradient(90deg, #e4d9c8 0%, #e4d9c8 42%, #f7f1e6 50%, #e4d9c8 58%, #e4d9c8 100%);
       background-size: 220% 100%;
-      animation: yt-shimmer 1.25s linear infinite;
+      animation: sk-shimmer 1.25s linear infinite;
     }
-    .yt-thumb {
+    .sk-img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1 / 1.05;
+      border-radius: 10px;
     }
-    .yt-thumb.player {
-      background-color: #ddd1be;
-      background-image: linear-gradient(90deg, #ddd1be 0%, #ddd1be 42%, #f4ecdf 50%, #ddd1be 58%, #ddd1be 100%);
+    .sk-info {
+      padding: 0.95rem 0.2rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .yt-meta {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1000 / 234.7;
-      background: transparent;
+    .sk-name { width: 58%; height: 0.95rem; border-radius: 6px; }
+    .sk-price { width: 34%; height: 0.72rem; border-radius: 6px; margin-top: 0.45rem; }
+    .sk-btn {
+      width: 88%;
+      height: 2rem;
+      border-radius: 999px;
+      margin-top: 0.75rem;
+      background-color: #e8dcc8;
+      background-image: linear-gradient(90deg, #e8dcc8 0%, #e8dcc8 42%, #f6f0e4 50%, #e8dcc8 58%, #e8dcc8 100%);
     }
-    .yt-avatar {
-      position: absolute;
-      left: 2.8%;
-      top: 12.5%;
-      width: 9.27%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-    }
-    .yt-line {
-      position: absolute;
-      left: 15.93%;
-      height: 14.8%;
-      border-radius: 4px;
-    }
-    .yt-line.a { top: 12.5%; right: 2%; }
-    .yt-line.b { top: 36.3%; right: 2%; }
-    .yt-line.c { top: 61.4%; width: 27.9%; }
-    @keyframes yt-shimmer {
+    @keyframes sk-shimmer {
       0% { background-position: 120% 0; }
       100% { background-position: -120% 0; }
     }
-    @media (max-width: 640px) {
-      .yt-skeleton { width: calc(100% + 2rem); margin-left: -1rem; }
-    }
-    @media (min-width: 800px) {
-      .yt-skeleton { width: min(440px, 100%); margin-left: auto; margin-right: auto; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .yt-thumb, .yt-avatar, .yt-line { animation: none; }
+      .sk-img, .sk-line { animation: none; }
     }
 
     footer { text-align: center; padding: 2rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); background: #fff; }
@@ -157,12 +135,39 @@
       <div id="categoryButtons"></div>
     </div>
     <section id="productos" class="products-grid">
-      <div class="yt-skeleton" role="status" aria-label="Cargando productos">
-        <div class="yt-thumb player"></div>
-        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
-        <div class="yt-thumb"></div>
-        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
-        <div class="yt-thumb"></div>
+      <div class="sk-grid" role="status" aria-label="Cargando productos">
+        <article class="sk-card">
+          <div class="sk-img"></div>
+          <div class="sk-info">
+            <span class="sk-line sk-name"></span>
+            <span class="sk-line sk-price"></span>
+            <span class="sk-line sk-btn"></span>
+          </div>
+        </article>
+        <article class="sk-card">
+          <div class="sk-img"></div>
+          <div class="sk-info">
+            <span class="sk-line sk-name"></span>
+            <span class="sk-line sk-price"></span>
+            <span class="sk-line sk-btn"></span>
+          </div>
+        </article>
+        <article class="sk-card">
+          <div class="sk-img"></div>
+          <div class="sk-info">
+            <span class="sk-line sk-name"></span>
+            <span class="sk-line sk-price"></span>
+            <span class="sk-line sk-btn"></span>
+          </div>
+        </article>
+        <article class="sk-card">
+          <div class="sk-img"></div>
+          <div class="sk-info">
+            <span class="sk-line sk-name"></span>
+            <span class="sk-line sk-price"></span>
+            <span class="sk-line sk-btn"></span>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -210,19 +215,21 @@
       });
     }
 
-    function youtubeSkeleton() {
-      return `<div class="yt-skeleton" role="status" aria-label="Cargando productos">
-        <div class="yt-thumb player"></div>
-        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
-        <div class="yt-thumb"></div>
-        <div class="yt-meta"><span class="yt-avatar"></span><span class="yt-line a"></span><span class="yt-line b"></span><span class="yt-line c"></span></div>
-        <div class="yt-thumb"></div>
-      </div>`;
+    function productSkeleton() {
+      const card = `<article class="sk-card">
+          <div class="sk-img"></div>
+          <div class="sk-info">
+            <span class="sk-line sk-name"></span>
+            <span class="sk-line sk-price"></span>
+            <span class="sk-line sk-btn"></span>
+          </div>
+        </article>`;
+      return `<div class="sk-grid" role="status" aria-label="Cargando productos">${card.repeat(4)}</div>`;
     }
 
     async function loadProducts() {
       const container = document.getElementById('productos');
-      container.innerHTML = youtubeSkeleton();
+      container.innerHTML = productSkeleton();
       const params = new URLSearchParams();
       if (currentCategory && currentCategory !== 'Todos') params.set('category', currentCategory);
       if (searchTerm) params.set('search', searchTerm);
