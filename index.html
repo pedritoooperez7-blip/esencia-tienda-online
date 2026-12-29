@@ -1,1 +1,182 @@
-PLACEHOLDER_INDEX
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esencia | Perfumes de Calidad</title>
+  <meta name="description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes con diseño elegante y atención personalizada por WhatsApp.">
+  <meta name="theme-color" content="#c9a86c">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta name="author" content="Esencia">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Esencia">
+  <meta property="og:title" content="Esencia | Perfumes de Calidad">
+  <meta property="og:description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes elegantes. Consulta disponibilidad y compra fácil por WhatsApp.">
+  <meta property="og:url" content="https://esencia.up.railway.app/">
+  <meta property="og:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Esencia | Perfumes de Calidad">
+  <meta name="twitter:description" content="Descubre tu próxima esencia favorita. Tienda online de perfumes elegantes.">
+  <meta name="twitter:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/nav.css">
+  <style>
+    :root {
+      --bg: #f7f3eb; --bg-card: #ffffff; --text: #1a1a1a; --text-muted: #7a736c;
+      --gold: #c9a86c; --gold-soft: #e8dcc8; --border: #e8e2d9;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .header-top { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--gold); letter-spacing: 0.02em; }
+    .icon-btn { background: none; border: none; cursor: pointer; padding: 0.4rem; color: var(--text-muted); }
+    .search-bar { display: none; max-width: 1100px; margin: 0 auto; padding: 0 1.15rem 0.9rem; }
+    .search-bar.open { display: block; }
+    .search-bar input { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: #faf9f7; font-size: 0.95rem; }
+    .filters { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.85rem 1.15rem; max-width: 1100px; margin: 0 auto; }
+    .filter-btn { flex-shrink: 0; padding: 0.4rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); }
+    .filter-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.15rem 4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; } }
+    .card { background: var(--bg-card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow 0.2s; position: relative; }
+    .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .card img { width: 100%; aspect-ratio: 5/6; object-fit: cover; display: block; background: #eee; }
+    .card-body { padding: 0.85rem 0.9rem 1rem; }
+    .card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .card-body .price { color: var(--gold); font-weight: 600; font-size: 0.95rem; }
+    .card-body .cat { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .badge { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--gold); color: #fff; font-size: 0.68rem; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 500; }
+    .badge.sold { background: #c0392b; }
+    .wa-btn { display: block; margin-top: 0.7rem; text-align: center; padding: 0.55rem; background: #25D366; color: #fff; border-radius: 10px; font-size: 0.82rem; font-weight: 500; border: none; width: 100%; cursor: pointer; }
+    .empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-left"></div>
+      <a href="/" class="logo" style="display:inline-flex;align-items:center;gap:.45rem;text-decoration:none"><img src="/assets/logo-e.png" alt="" width="28" height="28" style="border-radius:6px;display:block"><span>Esencia</span></a>
+      <div class="header-right">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="Buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <input type="search" id="searchInput" placeholder="Buscar perfume..." autocomplete="off">
+    </div>
+    <div class="filters" id="filters"></div>
+  </header>
+  <main class="container">
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">No hay productos en esta categoría.</div>
+  </main>
+  <footer>Esencia &copy; <span id="year"></span></footer>
+  <script src="/assets/nav.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const grid = document.getElementById('productGrid');
+    const empty = document.getElementById('emptyState');
+    const filtersEl = document.getElementById('filters');
+    let allProducts = [];
+    let category = 'Todos';
+    let search = '';
+    let waNumber = '';
+    let waMessage = 'Hola, me interesa el perfume "{nombre}". ¿Está disponible?';
+
+    document.getElementById('searchToggle').addEventListener('click', () => {
+      document.getElementById('searchBar').classList.toggle('open');
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      search = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/config');
+        if (res.ok) {
+          const data = await res.json();
+          waNumber = data.whatsapp || '';
+          if (data.wa_message) waMessage = data.wa_message;
+        }
+      } catch (e) {}
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) throw new Error();
+        allProducts = await res.json();
+        renderFilters();
+        render();
+      } catch (e) {
+        grid.innerHTML = '<p class="empty">Error al cargar productos.</p>';
+      }
+    }
+
+    function renderFilters() {
+      const cats = ['Todos', 'Unisex', 'Mujer', 'Hombre', 'Ofertas'];
+      filtersEl.innerHTML = cats.map(c =>
+        `<button class="filter-btn ${c === category ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      ).join('');
+      filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          category = btn.dataset.cat;
+          filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          render();
+        });
+      });
+    }
+
+    function render() {
+      let list = allProducts.slice();
+      if (category && category !== 'Todos') {
+        list = list.filter(p => (p.category || 'Unisex') === category);
+      }
+      if (search) {
+        list = list.filter(p => (p.name || '').toLowerCase().includes(search));
+      }
+      list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.sort_order || 0) - (b.sort_order || 0));
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      grid.innerHTML = list.map(p => {
+        const sold = p.sold_out;
+        const feat = p.featured;
+        const stock = p.stock;
+        let badges = '';
+        if (sold) badges += '<span class="badge sold">Agotado</span>';
+        else if (feat) badges += '<span class="badge">★ Destacado</span>';
+        const msg = encodeURIComponent((waMessage || '').replace(/\{nombre\}/g, p.name || ''));
+        const waUrl = waNumber ? `https://wa.me/${waNumber}?text=${msg}` : '#';
+        return `<article class="card">
+          ${badges}
+          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x480?text=Esencia'">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <div class="price">$${Number(p.price).toFixed(2)}</div>
+            <div class="cat">${p.category || 'Unisex'}${stock != null ? ' · Stock: ' + stock : ''}</div>
+            ${sold ? '<button class="wa-btn" style="background:#aaa;cursor:not-allowed" disabled>Agotado</button>'
+              : `<a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="fetch('/api/products/${p.id}/whatsapp-click',{method:'POST'}).catch(()=>{})">Consultar por WhatsApp</a>`}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    loadConfig().then(loadProducts);
+  </script>
+</body>
+</html>
