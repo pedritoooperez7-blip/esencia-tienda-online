@@ -40,10 +40,6 @@ app.add_middleware(
 )
 
 
-# ---------------------------------------------------------------------------
-# Modelos
-# ---------------------------------------------------------------------------
-
 class ProductIn(BaseModel):
     name: str = Field(..., min_length=1, max_length=120)
     price: float = Field(..., gt=0)
@@ -65,6 +61,7 @@ class ProductOut(BaseModel):
     sold_out: bool = False
     views: int = 0
     whatsapp_clicks: int = 0
+    sort_order: int = 0
 
 
 class ConfigOut(BaseModel):
@@ -91,12 +88,17 @@ class StatsOut(BaseModel):
     active_products: int
     sold_out_products: int
     total_whatsapp_clicks: int
+    total_views: int = 0
     top_products: list
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+class ReorderIn(BaseModel):
+    ids: List[int]
+
+
+class SoldOutIn(BaseModel):
+    sold_out: bool
+
 
 def require_admin(x_admin_key: Optional[str] = Header(None, alias="X-Admin-Key")):
     if not x_admin_key or x_admin_key != ADMIN_KEY:
@@ -124,6 +126,7 @@ def to_product_out(r) -> ProductOut:
         sold_out=bool(r.get("sold_out", 0)),
         views=r.get("views") or 0,
         whatsapp_clicks=r.get("whatsapp_clicks") or 0,
+        sort_order=r.get("sort_order") or 0,
     )
 
 
@@ -166,10 +169,6 @@ def on_startup():
     os.makedirs(IMAGES_DIR, exist_ok=True)
     _db.init_db(DB_PATH)
 
-
-# ---------------------------------------------------------------------------
-# API pública
-# ---------------------------------------------------------------------------
 
 @app.get("/api/health")
 def health():
@@ -219,14 +218,25 @@ def api_categories():
     return {"categories": ["Todos"] + _db.CATEGORIES}
 
 
-# ---------------------------------------------------------------------------
-# API Admin
-# ---------------------------------------------------------------------------
-
 @app.get("/api/admin/products", response_model=List[ProductOut])
 def admin_list_products(_: bool = Depends(require_admin), conn=Depends(get_db)):
     rows = _db.list_products(conn, only_active=False)
     return [to_product_out(r) for r in rows]
+
+
+@app.put("/api/admin/products/reorder")
+def admin_reorder(body: ReorderIn, _: bool = Depends(require_admin), conn=Depends(get_db)):
+    if not body.ids:
+        raise HTTPException(400, "Lista de IDs vacía")
+    _db.reorder_products(conn, body.ids)
+    return {"ok": True, "count": len(body.ids)}
+
+
+@app.put("/api/admin/products/{product_id}/sold-out")
+def admin_set_sold_out(product_id: int, body: SoldOutIn, _: bool = Depends(require_admin), conn=Depends(get_db)):
+    if not _db.set_sold_out(conn, product_id, body.sold_out):
+        raise HTTPException(404, "Producto no encontrado")
+    return to_product_out(_db.get_product(conn, product_id))
 
 
 @app.post("/api/admin/upload", response_model=UploadResponse)
@@ -314,10 +324,6 @@ def admin_update_about(body: AboutConfig, _: bool = Depends(require_admin), conn
 def admin_stats(_: bool = Depends(require_admin), conn=Depends(get_db)):
     return _db.get_stats(conn)
 
-
-# ---------------------------------------------------------------------------
-# Frontend
-# ---------------------------------------------------------------------------
 
 @app.get("/images/{filename}")
 def serve_image(filename: str):
