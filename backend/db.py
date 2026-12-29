@@ -37,6 +37,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     if "sort_order" not in cols:
         conn.execute("ALTER TABLE products ADD COLUMN sort_order INTEGER NOT NULL DEFAULT 0")
         conn.execute("UPDATE products SET sort_order = id WHERE sort_order = 0")
+    if "featured" not in cols:
+        conn.execute("ALTER TABLE products ADD COLUMN featured INTEGER NOT NULL DEFAULT 0")
+    if "stock" not in cols:
+        conn.execute("ALTER TABLE products ADD COLUMN stock INTEGER")
 
     conn.execute(
         """
@@ -50,6 +54,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     conn.execute("INSERT OR IGNORE INTO config (key, value) VALUES ('about_title', 'Sobre Nosotros')")
     conn.execute(
         "INSERT OR IGNORE INTO config (key, value) VALUES ('about_text', 'Esencia nace del amor por los aromas únicos. Ofrecemos perfumes de calidad con un servicio cercano y personalizado.')"
+    )
+    conn.execute(
+        "INSERT OR IGNORE INTO config (key, value) VALUES ('wa_message', 'Hola, me interesa el perfume \"{nombre}\". ¿Está disponible?')"
     )
     conn.commit()
 
@@ -72,6 +79,8 @@ def init_db(db_path: Optional[str] = None) -> None:
                 views           INTEGER NOT NULL DEFAULT 0,
                 whatsapp_clicks INTEGER NOT NULL DEFAULT 0,
                 sort_order      INTEGER NOT NULL DEFAULT 0,
+                featured        INTEGER NOT NULL DEFAULT 0,
+                stock           INTEGER,
                 created_at      TEXT NOT NULL DEFAULT (datetime('now')),
                 updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
             );
@@ -129,7 +138,9 @@ def list_products(
     category: Optional[str] = None,
     search: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    sql = "SELECT id, name, price, image, description, category, active, sold_out, views, whatsapp_clicks, sort_order FROM products WHERE 1=1"
+    sql = """SELECT id, name, price, image, description, category, active, sold_out,
+                    views, whatsapp_clicks, sort_order, featured, stock
+             FROM products WHERE 1=1"""
     params: list = []
 
     if only_active:
@@ -142,14 +153,16 @@ def list_products(
         like = f"%{search.strip()}%"
         params.extend([like, like])
 
-    sql += " ORDER BY sort_order ASC, id DESC"
+    sql += " ORDER BY featured DESC, sort_order ASC, id DESC"
     rows = conn.execute(sql, params).fetchall()
     return [dict(r) for r in rows]
 
 
 def get_product(conn: sqlite3.Connection, product_id: int) -> Optional[Dict[str, Any]]:
     row = conn.execute(
-        "SELECT id, name, price, image, description, category, active, sold_out, views, whatsapp_clicks, sort_order FROM products WHERE id = ?",
+        """SELECT id, name, price, image, description, category, active, sold_out,
+                  views, whatsapp_clicks, sort_order, featured, stock
+           FROM products WHERE id = ?""",
         (product_id,),
     ).fetchone()
     return dict(row) if row else None
@@ -163,12 +176,24 @@ def create_product(
     description: str = "",
     category: str = "Unisex",
     sold_out: bool = False,
+    featured: bool = False,
+    stock: Optional[int] = None,
 ) -> int:
     max_order = conn.execute("SELECT COALESCE(MAX(sort_order), 0) FROM products").fetchone()[0]
     cur = conn.execute(
-        """INSERT INTO products (name, price, image, description, category, sold_out, sort_order)
-           VALUES (?, ?, ?, ?, ?, ?, ?)""",
-        (name.strip(), float(price), image.strip(), description.strip(), category.strip() or "Unisex", 1 if sold_out else 0, max_order + 1),
+        """INSERT INTO products (name, price, image, description, category, sold_out, sort_order, featured, stock)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            name.strip(),
+            float(price),
+            image.strip(),
+            description.strip(),
+            category.strip() or "Unisex",
+            1 if sold_out else 0,
+            max_order + 1,
+            1 if featured else 0,
+            stock,
+        ),
     )
     conn.commit()
     return cur.lastrowid
@@ -184,11 +209,13 @@ def update_product(
     category: str = "Unisex",
     active: bool = True,
     sold_out: bool = False,
+    featured: bool = False,
+    stock: Optional[int] = None,
 ) -> bool:
     cur = conn.execute(
         """UPDATE products
            SET name = ?, price = ?, image = ?, description = ?, category = ?,
-               active = ?, sold_out = ?, updated_at = datetime('now')
+               active = ?, sold_out = ?, featured = ?, stock = ?, updated_at = datetime('now')
            WHERE id = ?""",
         (
             name.strip(),
@@ -198,6 +225,8 @@ def update_product(
             category.strip() or "Unisex",
             1 if active else 0,
             1 if sold_out else 0,
+            1 if featured else 0,
+            stock,
             product_id,
         ),
     )
@@ -222,7 +251,6 @@ def increment_whatsapp_click(conn: sqlite3.Connection, product_id: int) -> None:
 
 
 def reorder_products(conn: sqlite3.Connection, ordered_ids: List[int]) -> None:
-    """Asigna sort_order según el orden de la lista de IDs."""
     for idx, pid in enumerate(ordered_ids):
         conn.execute("UPDATE products SET sort_order = ?, updated_at = datetime('now') WHERE id = ?", (idx + 1, pid))
     conn.commit()
