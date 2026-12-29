@@ -6,25 +6,19 @@
   <title>Sobre Nosotros | Esencia</title>
   <meta name="description" content="Conoce la historia y la esencia detrás de nuestra selección de perfumes. Calidad, elegancia y atención personalizada.">
   <meta name="theme-color" content="#c9a86c">
-
-  <!-- Open Graph -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Esencia">
   <meta property="og:title" content="Sobre Nosotros | Esencia">
   <meta property="og:description" content="Conoce la historia y la esencia detrás de nuestra selección de perfumes.">
   <meta property="og:url" content="https://esencia.up.railway.app/sobre-nosotros">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&h=630&fit=crop&q=85">
+  <meta property="og:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
   <meta property="og:locale" content="es_ES">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sobre Nosotros | Esencia">
   <meta name="twitter:description" content="Conoce la historia y la esencia detrás de nuestra selección de perfumes.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200&h=630&fit=crop&q=85">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f7f3eb'/><text x='50' y='68' font-family='Georgia, serif' font-size='58' font-weight='600' fill='%23c9a86c' text-anchor='middle'>E</text></svg>">
-
+  <meta name="twitter:image" content="https://esencia.up.railway.app/assets/og-esencia.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -85,7 +79,7 @@
   <header>
     <div class="header-top">
       <div class="header-left"></div>
-      <a href="/" class="logo">Esencia</a>
+      <a href="/" class="logo" style="display:inline-flex;align-items:center;gap:.45rem;text-decoration:none"><img src="/assets/logo-e.png" alt="" width="28" height="28" style="border-radius:6px;display:block"><span>Esencia</span></a>
       <div class="header-right"></div>
     </div>
     <nav id="siteNav" aria-label="Principal">
@@ -95,16 +89,13 @@
       <a href="/contacto" data-nav="contacto">Contacto</a>
     </nav>
   </header>
-
   <main>
     <h1 id="aboutTitle">Sobre Nosotros</h1>
     <div class="about-text" id="aboutText">Cargando...</div>
   </main>
-
   <footer>
     <p>© 2026 Esencia</p>
   </footer>
-
   <script src="/assets/nav.js" defer></script>
   <script>
     async function loadAbout() {
