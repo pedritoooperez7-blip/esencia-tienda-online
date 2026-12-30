@@ -32,11 +32,13 @@ def ensure_brand_assets(root_dir: str) -> None:
         draw.rectangle([x0, y1 - stroke, x1, y1], fill=gold)
         img.save(path, "PNG", optimize=True)
 
-    make_e(80, logo_path)
-    make_e(32, fav_path)
-    make_e(180, apple_path)
+    make_e(1024, logo_path)
 
-    og_path = os.path.join(assets, "og-esencia.jpg")
+    with Image.open(logo_path) as logo:
+        for size, path in ((32, fav_path), (180, apple_path)):
+            logo.resize((size, size), Image.Resampling.LANCZOS).save(path, "PNG", optimize=True)
+
+    og_path = os.path.join(assets, "og-esencia.png")
     if os.path.isfile(og_path) and os.path.getsize(og_path) > 2000:
         return
     w, h = 1200, 630
@@ -63,4 +65,4 @@ def ensure_brand_assets(root_dir: str) -> None:
     bbox = draw.textbbox((0, 0), sub, font=font_sub)
     sw = bbox[2] - bbox[0]
     draw.text(((w - sw) / 2, h * 0.58), sub, fill=dark, font=font_sub)
-    img.save(og_path, "JPEG", quality=85, optimize=True)
+    img.save(og_path, "PNG", optimize=True)
